@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+<!---    <meta http-equiv="X-UA-Compatible" content="IE=edge">-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="normalize.css">
+    <title>クリスマスケーキ注文書</title>
+    <style>
+        ul li{
+            list-style-type: none;
+        }
+        ul{
+            display: flex;
+        }
+        article{
+            width: 400px;
+        }
+        main {
+            width: 400px;
+            float: left;
+            border:2px solid green;
+        }
+        main img{
+            width: 395px;
+            height: 395px;
+            border-radius: 20%;
+        }
+        #contener{
+            width: 1000px;
+            margin: 0px auto;
+        }
+        #contant{
+            width: 800px;
+            /*border:2px solid rgb(128, 0, 0);*/
+            display:flex;
+        }
+        aside{
+            width: 395px;
+            float: left;
+            border:2px solid green;
+
+        }
+        article{
+            width: 800px;
+            margin: 0px auto;
+        }
+        article ul li img{
+            width: 80px;
+            height: 80px;
+            border: 2px solid gray;
+            border-radius: 5%;
+            margin: 0px 5px;
+
+        }
+        Form{
+            font-size: 130%;
+        }
+        #id_kingaku{
+            border: 3px solid orange;
+            border-radius: 20%;
+            background-color: orange;
+            color: white;
+            font-size:130%;
+            width : 130%;
+        }
+        @media screen and (max-width:510px){
+            html,body{
+                width: 500px;
+            }
+        #contener{
+            width: 400px;
+            margin: 0px 0px;
+        }
+        #contant{
+            /*border:2px solid rgb(128, 0, 0);*/
+            display:block;
+        }
+            main img {
+                width: 90%;
+            }
+        article ul {
+            margin-left: 0px;
+            padding: 0 0;
+            }
+        }
+    </style>
+    
+ 
+</head>
+<body>
+<div id="contener">
+    <p>user ID:XXXXXXXX     User名: YYYYYYYY 様</p>
+    <h1>クリスマスケーキ注文書</h1>
+    <div id="contant">
+        <main>
+            <img src="big-pic_00.jpg" id="big_photo" >
+        </main>
+        <aside>
+            <P>クリスマス2021　動物マカロンの生クリームデコXmas　動物マカロン6個付き　5号　15cm<br>1,500円（税込み）</P>
+            <Form id="id_form">
+                <p><label>数量<select id="id_select">
+                    <option value="0">０</option>
+                    <option value="1">１</option>
+                    <option value="2">２</option>
+                </select></label></p>
+                <p>税込み金額<span  id="id_kingaku">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;￥0</span></p>
+                <p><label>お名前<input type="text" size=30></label></p>
+                <p><label>電話番号<input type="tel" size=30></label></p>
+            </Form>
+            <p><input type="submit" id="id_orerder" value="注文する">
+                <input type="reset" id="id_can"></p>
+            <p >メッセージ：<span id="mas">おすすめの商品です</span></p>
+        
+        </aside>
+    </div>
+    <br style="clear: both;">
+    <article id="photo_list">
+        <ul>
+            <li><img src="pic_01.jpg"  onclick="func_big01(this)"></li>
+            <li><img src="pic_02.jpg"  onclick="func_big01(this)"></li>
+            <li><img src="pic_03.jpg"  onclick="func_big01(this)"></li>
+            <li><img src="pic_04.jpg"  onclick="func_big01(this)"></li>
+        </ul>
+        <ul>
+            <li><img src="pic_05.jpg"  onclick="func_big01(this)"></li>
+            <li><img src="pic_06.jpg"  onclick="func_big01(this)"></li>
+            <li><img src="pic_07.jpg"  onclick="func_big01(this)"></li>
+            <li><img src="pic_08.jpg"  onclick="func_big01(this)"></li>
+        </ul>
+    </article>
+</div>
+    <script>
+        document.getElementById("id_select").addEventListener("change",func_kingaku);
+
+        document.getElementById("id_orerder").addEventListener("click",func_submit);
+        let img = document.querySelectorAll("#photo_list img");
+        for (let i=0;i<img.length;i++){
+            img[i].addEventListener("click",function(){
+                func_big01(this);
+            })
+        }
+
+
+        let img_data;
+        let suryou;
+        let kingaku;
+        function func_big01(obj){
+            img_data = obj.getAttribute("src");
+            document.getElementById("big_photo").setAttribute("src","big-"+img_data);
+        }
+        function func_kingaku(){
+            suryou = document.getElementById("id_select").value;
+            kingaku = suryou *1500;
+           document.getElementById("id_kingaku").textContent =   kingaku + "円"; 
+        }
+
+        function func_submit(){
+            document.getElementById("mas").textContent = "ご注文ありがとうございます";
+        }
+    </script>
+</body>
+</html>
